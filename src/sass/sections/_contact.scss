@@ -56,16 +56,23 @@ $contact-column-right-map-border:     0.125rem solid token.$color-accent-op;
   &__right { 
     margin-top: $contact-column-right-mg-y;
 
-    &-cta { @include mix.flex ($direction: column, $gap: $contact-column-right-cta-gap); }
+    &-cta {
+      @include mix.flex ($direction: column, $gap: $contact-column-right-cta-gap);
+
+      p span {
+         display: block;
+         margin-top: 8px;
+      }
+   }
 
     &-infos {     
       margin-top: $contact-column-right-infos-spc-y;
-      padding-block: $contact-column-right-infos-spc-y;
+      padding-top: $contact-column-right-infos-spc-y;  // TODO: Alterar "top" para "block" quando o novo endereço for inserido no site
       @include mix.flex($direction: column, $gap: $contact-column-right-infos-gap-list);
 
       border-top: $contact-column-right-infos-border;
       
-      a { 
+      a, li { 
         @include mix.flex($align: center, $gap: $contact-column-right-infos-gap-item);
         line-height: normal;
 

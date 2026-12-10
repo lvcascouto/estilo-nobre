@@ -22,11 +22,22 @@ $about-visual-list-pad: token.$space-20;
   background-color: $about-section-bg;
   padding-block: $about-section-pad;
 
+  &__wrapper {
+   gap: 32px;
+  }
+
   &__content {
     @include mix.flex(column, flex-start, flex-start, $about-content-gap);
     max-width: $about-content-width;
 
-    p { margin-top: $about-desc-marg-top; }
+    p {
+      margin-top: $about-desc-marg-top;
+
+      & span {
+         display: block;
+         margin-top: 4px;
+      }
+   }
   }
   
   &__visual {
@@ -59,7 +70,7 @@ $about-visual-list-pad: token.$space-20;
       align-items: flex-start;
       
       &-list {
-        padding-top: token.$space-24;
+        padding-top: clamp(0px, -125.39px + 12.245vw, 24px);
 
         ul { flex-direction: row; }
       }
@@ -76,8 +87,6 @@ $about-visual-list-pad: token.$space-20;
       align-items: center;
       
       &-list {
-        padding-top: 0;
-
         ul {
           flex-direction: column;
           gap: token.$space-24
@@ -88,7 +97,6 @@ $about-visual-list-pad: token.$space-20;
 
   @include mix.respond(md) {
     ul {
-      flex-direction: column;
       gap: token.$space-16 $about-visual-list-pad;
     }
   }
@@ -97,7 +105,6 @@ $about-visual-list-pad: token.$space-20;
   @include mix.respond(xxs) {
     &__visual {
       grid-template-columns: 1fr;
-      align-items: flex-start;
       
       &-list {
         padding-top: token.$space-24;
