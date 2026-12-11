@@ -8,49 +8,64 @@
 
 // == Accessibility ==
 * {
-  // Reliable focus indicator for keyboard navigation
-  &:focus-visible { @include mix.focus-ring(); }
-  &:focus:not(:focus-visible) { outline: none; } 
+   // Reliable focus indicator for keyboard navigation
+   &:focus-visible {
+      @include mix.focus-ring();
+   }
+   &:focus:not(:focus-visible) {
+      outline: none;
+   }
 }
 
 // Reduced Motion
 @media (prefers-reduced-motion: reduce) {
-  *,
-  *::before,
-  *::after {
-    animation-duration: 0.01ms !important;
-    animation-iteration-count: 1 !important;
-    transition-duration: 0.01ms !important;
-    scroll-behavior: auto !important;
-  }
+   *,
+   *::before,
+   *::after {
+      animation-duration: 0.01ms !important;
+      animation-iteration-count: 1 !important;
+      transition-duration: 0.01ms !important;
+      scroll-behavior: auto !important;
+   }
 }
 
 // == Document Defaults ==
 html {
-  scroll-behavior: smooth;
-  scroll-padding-top: calc(clamp(5.475rem, 5.049rem + 2.13vw, 6.4125rem) + token.$space-24);
-  @include mix.respond(md) { scroll-padding-top: calc(clamp(5.475rem, 5.049rem + 2.13vw, 6.4125rem) + 0.25rem); }
+   scroll-behavior: smooth;
+   scroll-padding-top: calc(clamp(5.475rem, 5.049rem + 2.13vw, 6.4125rem) + token.$space-24);
+   @include mix.respond(md) {
+      scroll-padding-top: calc(clamp(5.475rem, 5.049rem + 2.13vw, 6.4125rem) + 0.25rem);
+   }
 
-  [id] { scroll-margin-top: token.$space-24; }
+   [id] {
+      scroll-margin-top: token.$space-24;
+   }
 }
 
 body {
-  min-height: 100vh;
-  min-height: 100dvh;
-  overflow-wrap: break-word;
-  background-color: token.$color-surface-dark;
+   min-height: auto;
+   overflow-wrap: break-word;
+   background-color: token.$color-surface-dark;
 }
 
 // == Media Defaults ==
-img, picture, video, canvas, svg {
-  display: block;
-  max-width: 100%;
-  height: auto;
+img,
+picture,
+video,
+canvas,
+svg {
+   display: block;
+   max-width: 100%;
+   height: auto;
 }
 
 // == Form & Interactive Defaults ==
-button, input, textarea, select, a {
-  font: inherit;
-  color: inherit;
-  text-decoration: none;
+button,
+input,
+textarea,
+select,
+a {
+   font: inherit;
+   color: inherit;
+   text-decoration: none;
 }
